@@ -1,0 +1,155 @@
+@import 'tailwindcss';
+
+@theme {
+  --font-sans: 'Inter', ui-sans-serif, system-ui, sans-serif;
+
+  --color-primary-50: #f4f5f6;
+  --color-primary-100: #e7e9eb;
+  --color-primary-200: #d3d8dc;
+  --color-primary-300: #b3bac1;
+  --color-primary-400: #8c969f;
+  --color-primary-500: #6b7681;
+  --color-primary-600: #55606a;
+  --color-primary-700: #48525b;
+  --color-primary-800: #3c454d;
+  --color-primary-900: #333a41;
+
+  --color-surface: #f6f7f8;
+  --color-ink: #2e343b;
+  --color-muted: #6b7075;
+  --color-line: #e3e5e7;
+}
+
+html,
+body,
+#root {
+  height: 100%;
+}
+
+@keyframes sd-slide-in-right {
+  from {
+    transform: translateX(100%);
+  }
+  to {
+    transform: translateX(0);
+  }
+}
+
+@keyframes sd-fade-in {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+body {
+  font-family: var(--font-sans);
+  background-color: var(--color-surface);
+  color: var(--color-ink);
+  -webkit-font-smoothing: antialiased;
+}
+
+[data-theme='dark'] {
+  color-scheme: dark;
+  --color-surface: #101417;
+  --color-ink: #e3e6e9;
+  --color-muted: #9a9fa4;
+  --color-line: #2b3136;
+}
+
+[data-theme='dark'] .bg-white {
+  background-color: #141b21;
+}
+
+[data-theme='dark'] .bg-white\/80 {
+  background-color: rgba(16, 20, 23, 0.85);
+}
+
+[data-theme='dark'] .bg-white\/90 {
+  background-color: rgba(16, 20, 23, 0.92);
+}
+
+[data-theme='dark'] .bg-primary-50 {
+  background-color: #171d24;
+}
+
+[data-theme='dark'] .hover\:bg-primary-50:hover {
+  background-color: #1f2730;
+}
+
+[data-theme='dark'] .bg-primary-100 {
+  background-color: #1f2730;
+}
+
+[data-theme='dark'] .bg-primary-200 {
+  background-color: #2a343f;
+}
+
+[data-theme='dark'] .text-primary-500 {
+  color: #7e91a3;
+}
+
+[data-theme='dark'] .text-primary-600 {
+  color: #8fa3b8;
+}
+
+[data-theme='dark'] .hover\:text-primary-600:hover {
+  color: #a9bccc;
+}
+
+[data-theme='dark'] .text-primary-700 {
+  color: #a9bccc;
+}
+
+[data-theme='dark'] .hover\:text-primary-700:hover {
+  color: #c3d3e0;
+}
+
+[data-theme='warm'] {
+  color-scheme: light;
+  --color-surface: #f6f0e2;
+  --color-ink: #433422;
+  --color-muted: #8e8577;
+  --color-line: #e6dbc2;
+}
+
+[data-theme='warm'] .bg-white {
+  background-color: #fdf9f0;
+}
+
+#print-root {
+  display: none;
+}
+
+@media print {
+  body {
+    background: #ffffff;
+    color: #000000;
+  }
+  body > #root {
+    display: none !important;
+  }
+  #print-root {
+    display: block !important;
+  }
+  [data-print-scroll] {
+    overflow: visible !important;
+    max-height: none !important;
+  }
+  [data-theme='dark'] .bg-white,
+  [data-theme='warm'] .bg-white {
+    background-color: #ffffff !important;
+  }
+}
+
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--color-line);
+  border-radius: 8px;
+}
